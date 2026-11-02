@@ -21,7 +21,7 @@ export default function IntegritetspolicyPage() {
               Integritetspolicy
             </h1>
             <p className="font-mono text-[11px] tracking-[0.12em] uppercase text-fg-muted">
-              Senast uppdaterad: 27 oktober 2026
+              Senast uppdaterad: 2 november 2026
             </p>
           </div>
         </div>
@@ -108,8 +108,8 @@ export default function IntegritetspolicyPage() {
               </p>
               <p className={`${bodyClass} mb-4`}>
                 <strong className={strongClass}>Vilka som får del av uppgifterna.</strong> Google Workspace (e-post),
-                DigitalOcean (drift av vårt interna kundregister, inom EU), Berget AI (AI-tjänst inom EU som hjälper oss
-                sortera svar) och Anthropic (AI-verktyget vi använder i arbetet). Google och Anthropic är amerikanska
+                DigitalOcean (drift av vårt interna kundregister, inom EU) och Anthropic (AI-verktyget vi använder i arbetet,
+                bland annat för att sortera svar). Google och Anthropic är amerikanska
                 företag, så uppgifterna kan föras över till USA. Vi säljer aldrig dina uppgifter.
               </p>
               <p className={`${bodyClass} mb-2`}>
@@ -212,7 +212,7 @@ export default function IntegritetspolicyPage() {
 
             <div className="mt-16 pt-8 border-t border-edge">
               <p className="font-mono text-[11px] tracking-[0.12em] uppercase text-fg-muted">
-                Denna integritetspolicy uppdaterades senast den 27 oktober 2026 och gäller för Elivro AB:s
+                Denna integritetspolicy uppdaterades senast den 2 november 2026 och gäller för Elivro AB:s
                 behandling av personuppgifter.
               </p>
             </div>
