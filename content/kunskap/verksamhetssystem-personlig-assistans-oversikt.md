@@ -14,6 +14,7 @@ dek: >-
   innan du byter. Vi rangordnar dem inte. Vi är själva en av leverantörerna.
 seo:
   metaTitle: "Verksamhetssystem för personlig assistans — översikt"
+  metaDescription: "Vilka verksamhetssystem finns för svensk personlig assistans, vad skiljer dem åt och vilka frågor bör du ställa innan du byter. En översikt utan rangordning."
   noindex: false
 ---
 

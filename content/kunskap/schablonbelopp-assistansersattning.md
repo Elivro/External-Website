@@ -21,6 +21,7 @@ dek: >-
   dina kostnader.
 seo:
   metaTitle: "Schablonbelopp assistansersättning 2026"
+  metaDescription: "Schablonbeloppet för assistansersättning är 347,70 kronor per timme 2026. Vad summan ska täcka, vad det högre timbeloppet kräver och hur du räknar på höjningen."
   noindex: false
 ---
 

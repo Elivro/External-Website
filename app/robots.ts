@@ -8,9 +8,10 @@ import type { MetadataRoute } from 'next'
  * only respect rules under their named UA, and a few SaaS/CDN defaults
  * accidentally block them. The explicit allow-list closes that loophole.
  *
- * Admin and API routes stay private regardless of agent.
+ * API routes stay out regardless of agent. (There is no /admin any more;
+ * Payload was removed and the path is a plain 404.)
  */
-const PRIVATE_PATHS = ['/admin', '/admin/*', '/api/*']
+const PRIVATE_PATHS = ['/api/*']
 
 const AI_BOTS = [
   'GPTBot', // OpenAI's training crawler

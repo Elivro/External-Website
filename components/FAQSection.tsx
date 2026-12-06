@@ -27,6 +27,24 @@ export default function FAQSection() {
       aria-labelledby="faq-title"
       className="w-full bg-ink py-24 md:py-32 relative"
     >
+      {/* FAQPage structured data sits inside the section it describes. Google
+          requires the questions to be visible on the page, so the markup must
+          not exist anywhere this component is not mounted. */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            inLanguage: 'sv-SE',
+            mainEntity: FAQS.map((f) => ({
+              '@type': 'Question',
+              name: f.question,
+              acceptedAnswer: { '@type': 'Answer', text: f.answer },
+            })),
+          }),
+        }}
+      />
       <div className="relative z-10 mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
 
         <header className="mb-16 md:mb-20">

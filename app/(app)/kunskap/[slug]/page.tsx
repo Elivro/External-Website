@@ -15,12 +15,17 @@ import {
   metaDescription,
   metaTitle,
 } from '@/lib/kunskap'
+import { OG_IMAGE, ORG_ID, SITE_URL, pageMetadata } from '@/lib/seo'
 
-const BASE = 'https://elivro.se'
+const BASE = SITE_URL
 
 export const revalidate = 1800
-// New articles resolve on first request instead of waiting for a rebuild.
-export const dynamicParams = true
+// An article is a file in the repo, so every article that exists is known at
+// build time and a new one always arrives with a deploy. Any other slug is a
+// plain 404, answered by app/not-found.tsx as a complete document. With
+// dynamicParams on, an unknown slug was rendered on demand and came back as
+// Next's client-rendered error shell instead.
+export const dynamicParams = false
 
 export async function generateStaticParams() {
   const articles = await getArticles('kunskap')
@@ -37,30 +42,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return { title: 'Sidan finns inte', robots: { index: false, follow: false } }
   }
 
-  const title = plainTitle(metaTitle(article))
-  const description = metaDescription(article)
-  const url = `${BASE}/kunskap/${article.slug}`
-  const noindex = Boolean(article.seo?.noindex) || article.draft
-
-  return {
-    // Declared per page, never in the layout — see app/(app)/layout.tsx.
-    alternates: { canonical: `/kunskap/${article.slug}` },
-    title,
-    description,
-    robots: noindex
-      ? { index: false, follow: true }
-      : { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1 } },
-    openGraph: {
-      type: 'article',
-      url,
-      title,
-      description,
-      locale: 'sv_SE',
-      publishedTime: article.publishedAt,
-      modifiedTime: article.updatedAt,
-    },
-    twitter: { card: 'summary_large_image', title, description },
-  }
+  return pageMetadata({
+    title: plainTitle(metaTitle(article)),
+    description: metaDescription(article),
+    path: `/kunskap/${article.slug}`,
+    type: 'article',
+    publishedTime: article.publishedAt,
+    modifiedTime: article.updatedAt,
+    noindex: Boolean(article.seo?.noindex) || article.draft,
+  })
 }
 
 export default async function KunskapArticle({ params }: Props) {
@@ -74,22 +64,32 @@ export default async function KunskapArticle({ params }: Props) {
   const revised = isRevised(article.publishedAt, article.updatedAt)
   const category = CATEGORY_LABEL[article.category] ?? article.category
 
+  // Every article links to the others. Without this each page's only way out
+  // was the hub, and a page with one internal link in is close to an orphan.
+  // Same category first, then most recently revised. Drafts never show here
+  // on production because getArticles already hides them there.
+  const related = (await getArticles('kunskap'))
+    .filter((a) => a.slug !== article.slug)
+    .sort((a, b) => Number(b.category === article.category) - Number(a.category === article.category))
+    .slice(0, 3)
+
   const articleLd = {
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: title,
     description: article.dek,
     inLanguage: 'sv-SE',
+    image: `${BASE}${OG_IMAGE.url}`,
     datePublished: article.publishedAt,
     dateModified: article.updatedAt,
     articleSection: category,
     isAccessibleForFree: true,
-    author: { '@type': 'Organization', name: authorName(article) },
-    publisher: {
-      '@type': 'Organization',
-      name: 'Elivro',
-      url: BASE,
-    },
+    // An article with a named author keeps that name; the default byline is
+    // the organisation itself, referenced by id so it is one entity site-wide.
+    author: article.author?.trim()
+      ? { '@type': 'Person', name: authorName(article) }
+      : { '@id': ORG_ID },
+    publisher: { '@id': ORG_ID },
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
   }
 
@@ -170,6 +170,27 @@ export default async function KunskapArticle({ params }: Props) {
 
           {/* ---- body ---- */}
           <ArticleProse html={article.html} />
+
+          {/* ---- related ---- */}
+          {related.length > 0 && (
+            <nav aria-labelledby="kunskap-related" className="max-w-[68ch] mt-20">
+              <h2 id="kunskap-related" className="kunskap-kicker mb-2">
+                Läs också
+              </h2>
+              <ul className="border-t border-[var(--line-strong)]">
+                {related.map((item) => (
+                  <li key={item.slug} className="border-b border-[var(--line)]">
+                    <Link href={`/kunskap/${item.slug}`} className="kunskap-row group block py-6">
+                      <span className="kunskap-meta block mb-2">
+                        {CATEGORY_LABEL[item.category] ?? item.category}
+                      </span>
+                      <span className="kunskap-related-title">{plainTitle(item.title)}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
 
           {/* ---- close ---- */}
           <aside className="max-w-[68ch] mt-20 pt-10 border-t border-[var(--line-strong)]">

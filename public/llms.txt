@@ -10,7 +10,7 @@ Affärsmodell: pilot i 90 dagar med pengarna tillbaka, inga uppstartsavgifter. P
 
 ## Produkten
 
-- [Boka demo](https://elivro.se/#cta-section): Ett samtal om er verksamhet och hur Elivro skulle se ut hos er. Inget säljmanus.
+- [Boka demo](https://elivro.se/#startup-offer): Ett samtal om er verksamhet och hur Elivro skulle se ut hos er. Inget säljmanus.
 - [Matchningstest](https://elivro.se/quiz): 2-minuters test som avgör om Elivro passar er verksamhet.
 - [Logga in](https://login.elivro.se): För befintliga kunder — inloggning till verksamhetssystemet.
 
@@ -25,8 +25,7 @@ Affärsmodell: pilot i 90 dagar med pengarna tillbaka, inga uppstartsavgifter. P
 
 - [Funktioner](https://elivro.se/#features): Fullständig lista av kapaciteter — rekrytering, schemaläggning, tidredovisning, kvalitetsledning.
 - [Om oss](https://elivro.se/#about-us): Grundarna — Jimmy (assistent på golvet), Filiph (utvecklare, 10+ år), Daniel (operativ).
-- [Filosofi](https://elivro.se/#manifesto): Levande system för levande verksamheter. Ett operativsystem för svenska assistansbolag.
-- [FAQ](https://elivro.se/#faq): Vanliga frågor om kostnad, GDPR, support, datauttag, uppstartstid.
+- [Kunskap](https://elivro.se/kunskap): Regelverk, ersättningsnivåer och rutiner inom personlig assistans, skrivet för den som driver verksamheten.
 - [Pilot](https://elivro.se/#startup-offer): Pilot i 90 dagar med pengarna tillbaka. Vi bygger systemet tillsammans med er.
 
 ## Optional

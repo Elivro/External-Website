@@ -9,7 +9,7 @@
    Paper-light canonical. Disciplined red. Moss for AI-i-tjänst signal.
 
    Fonts loaded via Fontshare (Cunia) + next/font (Inter, Fraunces,
-   JetBrains Mono) in app/(app)/layout.tsx.
+   JetBrains Mono) in app/layout.tsx.
    ================================================================= */
 @import "tailwindcss";
 @config "../tailwind.config.mjs";
