@@ -253,6 +253,11 @@ reading the class list.
 
 ### Other traps
 
+- **Text-colour utilities do nothing on an `<a>`.** `globals.css` has an
+  unlayered `a { color: inherit }`, so `text-paper` on a link is ignored, and
+  inside a light `data-surface` `.bg-ink` is forced transparent as well. An
+  ink button built as a link needs `bg-[var(--ink)]` and an inline
+  `style={{ color: '#FAFAF7' }}` (see `Navbar`, `app/not-found.tsx`).
 - **`rounded-md` is 10px**, not Tailwind's default 6px. The borderRadius
   scale is overridden in `tailwind.config.mjs`.
 - **Mono is the system's voice.** Body text and CTAs use Inter. Reach for

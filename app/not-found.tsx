@@ -40,7 +40,13 @@ export default function NotFound() {
             <div className="flex flex-wrap items-center gap-4">
               <Link
                 href="/"
-                className="inline-flex items-center rounded-full bg-ink px-[26px] py-[15px] text-[15px] font-semibold text-paper shadow-[0_6px_16px_-8px_rgba(17,17,17,0.4)] transition-all duration-200 hover:bg-n-900 hover:shadow-[0_10px_24px_-8px_rgba(17,17,17,0.5)]"
+                // Not `bg-ink text-paper`. Inside a light data-surface the legacy
+                // override layer in globals.css turns .bg-ink transparent, and
+                // the unlayered `a { color: inherit }` beats every text-colour
+                // utility on a link. Together they left this primary button as
+                // an empty outline. Same trap as the h1/em rules in CLAUDE.md.
+                style={{ color: '#FAFAF7' }}
+                className="inline-flex items-center rounded-full bg-[var(--ink)] px-[26px] py-[15px] text-[15px] font-semibold shadow-[0_6px_16px_-8px_rgba(17,17,17,0.4)] transition-all duration-200 hover:bg-[var(--n-900)] hover:shadow-[0_10px_24px_-8px_rgba(17,17,17,0.5)]"
               >
                 Till startsidan
               </Link>
