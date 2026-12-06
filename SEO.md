@@ -53,31 +53,19 @@ so everything below was checked in served HTML.
 - Canonicals are self-referential on every page.
 - Speed was handled in the May pass (Lighthouse mobile 88, desktop 100) and was not re-measured.
 
-### Left for a decision — not changed
+### Decisions
 
-1. **The H1 is "Framtidens assistansbolag byggs med AI."** It contains no phrase
-   anyone searches for. The title tag now carries "verksamhetssystem för
-   personlig assistans", which is the stronger signal, so this is not urgent.
-   Changing the hero headline is a brand decision.
-2. **The navbar has no link to `/kunskap`.** Only the footer does. Add it the
-   day the first article is published; until then the hub is empty in
-   production and the link would lead nowhere useful.
-3. **`FAQSection` is unmounted.** The six questions are good long-tail content
-   ("Vad kostar Elivro?", "Hur lång tid tar det att komma igång?"). Mounting
-   the section brings both the content and its markup back. Note that Google
-   has not shown FAQ rich results for commercial sites since 2023, so the gain
-   is the text, not a richer listing.
-4. **`public/llms-full.txt` contains unsourced claims**: "87% av en
-   assistansverksamhets ersättning går till löner", "En typisk kund har 30
-   brukare och 80 assistenter", "en av Västerås största assistansanordnare".
-   AI assistants quote this file verbatim. Source them or cut them.
-5. **`public/elivro-macbook-color.webp`** is no longer referenced by anything.
-6. **The existing schablonbelopp draft may describe the wrong party.** Its
-   "fem kostnadsslagen" and "redovisning" sections are sourced from a
-   Försäkringskassan page addressed to people who *employ their own
-   assistants*. For someone buying assistance from an anordnare,
-   Försäkringskassan lists six cost types and only when a higher timbelopp has
-   been granted. Needs a domain read before that article ships.
+Six things were left open after the audit. The owner asked for the
+recommended course on all of them (2026-12-07). What that meant:
+
+| # | Question | Outcome |
+|---|---|---|
+| 1 | The navbar had no link to `/kunskap`. | **Done.** The link appears by itself when at least one article is published (`SiteContext`, read in the root layout). Nothing to remember on publish day. |
+| 2 | `public/llms-full.txt` held unsourced figures. On a full read it also named three competitors with a "40% lägre prislapp" claim, gave the address as Stockholm, and published internal brand notes. | **Done.** Cut: the 87% figure, the "30 brukare och 80 assistenter" customer, "en av Västerås största", the competitor section and bullet, the stale design principles and the vocabulary lists. Address corrected to Västerås. A comparative price claim against named companies has to be provable under marknadsföringslagen, and AI assistants quote this file verbatim. |
+| 3 | The schablonbelopp draft described cost reporting for people who employ their own assistants. | **Done.** Rewritten from Försäkringskassan's page on buying assistance from an anordnare: six cost items, and only with a higher timbelopp. Still a draft; the open-points block says what 2U should confirm. |
+| 4 | The H1 is "Framtidens assistansbolag byggs med AI." and contains no search phrase. | **Keep it.** The title tag and meta description now carry "verksamhetssystem för personlig assistans", and those weigh more than the H1. The headline is doing a brand job that a keyword would weaken. Revisit only if Search Console shows the homepage stuck on page two for that phrase after a quarter. |
+| 5 | `FAQSection` is unmounted. | **Leave it unmounted for now.** Its answers make product promises nobody has re-checked since it was hidden ("2–4 veckor", "raderas inom 30 dagar"), and its styling predates Brand Kit v4. Worth bringing back as its own small task: verify the six answers, restyle, mount. The gain is long-tail text; Google no longer shows FAQ rich results for commercial sites. |
+| 6 | `public/elivro-macbook-color.webp` is unreferenced. | **Keep the file.** It was the share image until this change, so any link posted before now uses it as its preview. Deleting it breaks those cards and saves 200 kB. |
 
 ---
 
@@ -169,8 +157,6 @@ Things that need a login, a decision or a relationship. In order of effect.
       activity on the site for discovery to be quick on its own.
 - [ ] **Bing Webmaster Tools.** Sign in, choose "Import from Google Search
       Console". Two minutes. Bing's index also feeds Copilot and ChatGPT search.
-- [ ] **Add "Kunskap" to the navbar** on the day the first article goes live
-      (finding 2 above).
 
 ### This month
 
@@ -187,7 +173,6 @@ Things that need a login, a decision or a relationship. In order of effect.
 - [ ] **Check the Försäkringskassan listing.** Elivro AB is on the list of
       systemleverantörer (read 2026-12-07) as "Elivro AB (elivro.se)". The
       domain is written as plain text there. Ask whether it can be a link.
-- [ ] **Decide on findings 1, 3 and 4** in "Left for a decision".
 
 ### Ongoing
 

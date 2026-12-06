@@ -10,6 +10,7 @@
 # change; the slug cannot.
 draft: true            # ligger ute i preview, inte i produktion
 publishedAt: "2026-08-25"
+updatedAt: "2026-12-07"
 kind: kunskap
 category: ersattning
 slug: schablonbelopp-assistansersattning
@@ -62,22 +63,24 @@ Du ansöker på blankett 3051, "Ansök om assistansersättning – högre timbel
 Det finns ingen e-tjänst. Blanketten är en PDF som du fyller i och skickar in,
 så räkna med handläggningstid.
 
-## De fem kostnadsslagen
+## Kostnader redovisas bara vid högre timbelopp
 
-När ersättningen redovisas ska kostnaderna fördelas på fem slag:
+Med schablonbeloppet redovisas timmarna, inte kostnaderna. Kunden lämnar en
+räkning för månadens assistans. Du som anordnare lämnar tidsredovisningarna.
 
-1. Lön och lönebikostnader
-2. Assistansomkostnader
-3. Utbildningskostnader
-4. Arbetsmiljöinsatser och personalomkostnader
-5. Administrationskostnader
+Har kunden beviljats ett högre timbelopp ändras det. Då ska kostnaderna
+redovisas på räkningen varje månad, uppdelade på sex poster:
 
-Uppdelningen är mer än bokföring. Den avgör om pengarna räknas som rätt
-använda, och den styr vilka underlag du behöver kunna visa upp om
-Försäkringskassan frågar.
+1. Lön, utom ob-tillägg, och lönebikostnader
+2. Lön i form av ob-tillägg
+3. Assistansomkostnader
+4. Utbildningskostnader
+5. Arbetsmiljöinsatser och personalomkostnader
+6. Administrationskostnader
 
-Följer du inte upp ekonomin på de här fem posterna redan i dag får du göra om
-samma översättning för hand varje redovisningsperiod.
+Följ därför kostnaderna per kund på de sex posterna redan innan du ansöker.
+Då har du underlaget till ansökan, och redovisningen efteråt blir samma siffror
+en gång till.
 
 ## Räkna på höjningen innan du budgeterar
 
@@ -100,22 +103,28 @@ för de flesta. Ta er egen ur ert eget avtal.
 
 ## Redovisning och återbetalningsansvar
 
-Hur ofta du redovisar beror på hur ersättningen betalas ut:
+När en kund köper assistans av en anordnare betalas ersättningen ut i
+efterskott. Den betalas när Försäkringskassan har fått månadens redovisning.
 
-- Betalas ersättningen i efterskott lämnas räkning varje månad.
-- Betalas den i förskott redovisas kostnaderna under den sista månaden i varje
-  beviljandeperiod, och då för hela perioden.
+Redovisningen består av två delar. Anordnaren lämnar tidsredovisningar för
+assistenterna. Kunden lämnar räkningen.
 
-Har du fått för mycket utbetalt är det du som ska betala tillbaka.
+Får du som anordnare ersättningen utbetald till dig kan du bli skyldig att
+betala tillbaka. Det gäller om du har lämnat oriktiga uppgifter, eller låtit
+bli att lämna uppgifter, så att för mycket har betalats ut.
 
-Det är skälet att följa kostnaderna löpande och inte bara vid periodens slut.
-En avvikelse du upptäcker först då är redan en skuld.
+Två regler har tillkommit som påverkar samma flöde. Sedan den 1 juli 2026 kan
+en felaktig utbetalning ge en
+[sanktionsavgift på 25 procent](/kunskap/sanktionsavgift-assistansersattning).
+Från den 1 januari 2027 betalas ersättningen inte ut alls om
+[redovisningen kommer in för sent](/kunskap/redovisa-utford-assistans-forsakringskassan).
 
 ## Vad du gör nu
 
 - Lägg in 347,70 kronor som timintäkt i budgeten för 2026, inte fjolårets siffra.
 - Gör uträkningen ovan mot ert eget kollektivavtal innan budgeten fastställs.
-- Kontrollera att er kostnadsuppföljning är uppdelad på de fem kostnadsslagen.
+- Kontrollera att ni kan följa kostnaderna per kund på de sex posterna som
+  gäller vid högre timbelopp.
 - Gå igenom om någon av era brukare har särskilda kostnader som skulle kunna
   motivera förhöjt timbelopp. Utrymmet är 41,72 kronor per timme.
 - Sätt en påminnelse i december. Beloppet för nästa år brukar vara publicerat då.
@@ -125,7 +134,8 @@ En avvikelse du upptäcker först då är redan en skuld.
 ## Källor
 
 - [Försäkringskassan, "Timbelopp för assistansersättning"](https://www.forsakringskassan.se/privatperson/e-tjanster-blanketter-och-informationsmaterial/aktuella-belopp/timbelopp-for-assistansersattning) — beloppstabell, sidan senast uppdaterad 11 december 2025 (läst 2026-08-25)
-- [Försäkringskassan, "Redovisa kostnader för personliga assistenter"](https://www.forsakringskassan.se/privatperson/vuxen-med-funktionsnedsattning/assistansersattning/redovisa-kostnader-for-personliga-assistenter) — kostnadsslag, redovisningsperioder och återbetalningsansvar (läst 2026-08-25)
+- [Försäkringskassan, "Köpa assistans från assistansanordnare"](https://www.forsakringskassan.se/privatperson/vuxen-med-funktionsnedsattning/assistansersattning/kopa-assistans-fran-assistansanordnare) — redovisning, de sex kostnadsposterna vid högre timbelopp och utbetalning i efterskott, sidan senast uppdaterad 29 juni 2026 (läst 2026-12-07)
+- [Försäkringskassan, "Privat assistansanordnare"](https://www.forsakringskassan.se/myndigheter-och-samarbetspartner/for-dig-som-ar-assistansanordnare/privat-assistansanordnare) — anordnarens återbetalningsansvar, sidan senast uppdaterad 6 november 2026 (läst 2026-12-06)
 - [Försäkringskassan, "Du som har assistansersättning"](https://www.forsakringskassan.se/privatperson/vuxen-med-funktionsnedsattning/assistansersattning/du-som-har-assistansersattning) — villkoren för högre timbelopp, tolvprocentstaket och blankett 3051 (läst 2026-08-25)
 
 Beloppen är hämtade direkt ur Försäkringskassans beloppstabell. Procenttalen
@@ -142,15 +152,28 @@ och tolvprocentskontrollen är uträknade på de beloppen.
    länkar Källor till sidan och inte till PDF:en.
 
 2. Verifierat direkt ur primärkällan och säkert att publicera:
-   347,70 / 389,42 (2026), 342,60 / 383,71 (2025), de fem kostnadsslagen,
-   redovisningskadensen och återbetalningsansvaret. Procenttalen 1,49 % och
+   347,70 / 389,42 (2026), 342,60 / 383,71 (2025). Kostnadsposterna och
+   redovisningen är omskrivna, se punkt 3. Procenttalen 1,49 % och
    differensen 41,72 kr är uträknade på de beloppen, och 347,70 x 1,12 =
    389,42 bekräftar tolvprocentstaket, som nu också står uttryckligen i
    Försäkringskassans egen text.
 
-3. Domänkoll som bara ni kan göra: stämmer beskrivningen av vad de fem
-   kostnadsslagen används till mot hur 2u faktiskt redovisar? Om ni ser något
-   som inte stämmer med praktiken är det avsnittet som ska skrivas om.
+3. OMSKRIVET 2026-12-07. Avsnitten om kostnadsslag och redovisning byggde
+   tidigare på sidan "Redovisa kostnader för personliga assistenter", som
+   vänder sig till den som anställer sina assistenter själv. Där är det fem
+   kostnadsslag och redovisning i förskott eller efterskott. För den som köper
+   assistans av en anordnare anger Försäkringskassan i stället sex poster, och
+   bara när högre timbelopp har beviljats. Avsnitten utgår nu från sidan
+   "Köpa assistans från assistansanordnare".
+
+   Domänkoll som bara ni kan göra: stämmer det med hur 2u arbetar att
+   kostnader inte redovisas alls till Försäkringskassan för kunder på
+   schablonbelopp? Och är rådet att följa kostnaderna på de sex posterna
+   redan före ansökan rimligt i praktiken?
+
+3b. Beloppet för 2027 var inte publicerat hos Försäkringskassan 2026-12-07
+   (beloppstabellen var senast uppdaterad 11 december 2025). Skriv om sidan
+   när det kommer: ny rad i tabellen, ny titel, nya procenttal.
 
 4. Årlig rutin: sidan skrivs om i januari när nytt belopp fastställs.
    Samma slug, ny titel, nya siffror, nytt dateModified. Skapa aldrig en ny

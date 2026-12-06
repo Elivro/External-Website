@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 import { Inter, Fraunces, JetBrains_Mono, Plus_Jakarta_Sans } from 'next/font/google'
 import './globals.css'
 import CookieConsent from '@/components/CookieConsent'
+import { SiteProvider } from '@/components/SiteContext'
+import { getArticles } from '@/lib/kunskap'
 import { OG_IMAGE, ORG_ID, ORG_LOGO, SITE_NAME, SITE_URL, WEBSITE_ID } from '@/lib/seo'
 import { Analytics } from '@vercel/analytics/next'
 
@@ -143,11 +145,15 @@ const websiteLd = {
   publisher: { '@id': ORG_ID },
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
+  // Drafts do not count: on a preview deployment they render, but the hub is
+  // still noindex and the navbar should look the way production will.
+  const hasKunskap = (await getArticles('kunskap')).some((a) => !a.draft)
+
   return (
     <html
       lang="sv"
@@ -172,7 +178,7 @@ export default function RootLayout({
         >
           Hoppa till innehåll
         </a>
-        {children}
+        <SiteProvider value={{ hasKunskap }}>{children}</SiteProvider>
         <CookieConsent />
         <Analytics />
       </body>

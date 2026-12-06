@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation'
 import Image from 'next/image'
 import ElivroLogo from './ElivroLogo'
 import DemoModal from './DemoModal'
+import { useSite } from './SiteContext'
 import { scrollToSection as scrollTo, scrollToTop as scrollTop } from '@/lib/scroll-utils'
 
 export default function Navbar() {
@@ -20,6 +21,8 @@ export default function Navbar() {
    */
   const pathname = usePathname()
   const onHome = pathname === '/'
+  // Present only once at least one article is published; see SiteContext.
+  const { hasKunskap } = useSite()
   const triggerRef = useRef<HTMLButtonElement>(null)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
@@ -117,6 +120,15 @@ export default function Navbar() {
                 {link.label}
               </a>
             ))}
+            {hasKunskap && (
+              <a
+                href="/kunskap"
+                aria-current={pathname.startsWith('/kunskap') ? 'page' : undefined}
+                className="nav-link relative shrink-0 whitespace-nowrap px-3 py-2 font-display text-[16px] font-medium text-n-700 transition-colors duration-fast ease-out hover:text-ink"
+              >
+                Kunskap
+              </a>
+            )}
           </div>
 
           {/* RIGHT — Logga in + Boka demo */}
@@ -188,6 +200,14 @@ export default function Navbar() {
               {link.label}
             </a>
           ))}
+          {hasKunskap && (
+            <a
+              href="/kunskap"
+              className="block w-full px-4 py-2.5 text-base font-sans text-n-700 hover:bg-paper-soft hover:text-ink rounded-md transition-colors duration-fast ease-out"
+            >
+              Kunskap
+            </a>
+          )}
           <a
             href="https://login.elivro.se"
             target="_blank"

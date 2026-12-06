@@ -4,13 +4,13 @@
 
 Elivro är operativsystemet för svenska assistansbolag — ett AI-drivet verksamhetssystem som ersätter fyra parallella system (rekryteringsverktyg, schemaläggning, tidredovisning, kvalitetsledningssystem) med en sammanhållen plattform.
 
-Målgrupp: assistansbolag och assistansanordnare i Sverige. En typisk kund har 30 brukare och 80 assistenter. Köpare är VD eller verksamhetschef — inte koordinator eller assistent.
+Målgrupp: assistansbolag och assistansanordnare i Sverige. Köpare är VD eller verksamhetschef — inte koordinator eller assistent.
 
-Status: pre-launch. Co-built tillsammans med 2u Assistans (en av Västerås största assistansanordnare). En namngiven referenskund. Inga falska kundlogos eller fabricerade testimonials.
+Status: pre-launch. Byggt tillsammans med 2U Assistans i Västerås. En namngiven referenskund. Inga falska kundlogos eller fabricerade testimonials.
 
-## Den huvudsakliga värdeproposition
+## Den huvudsakliga värdepropositionen
 
-87% av en assistansverksamhets ersättning från Försäkringskassan går till löner. Varje procent som sparas på fel matchning, övertid, eller bristande kontinuitet är en procent som inte når omsorgsuppdraget. Elivro sänker lönekostnaden genom bättre rekryteringsmatchning, optimerad schemaläggning och automatiserad rapportering — inte genom att kapa lönerna.
+Lönerna är den största kostnaden i en assistansverksamhet. Elivro sänker inte lönerna. Systemet minskar det som kostar utan att ge något tillbaka: fel matchning, onödig övertid, bristande kontinuitet och rapportering som görs för hand.
 
 ## De tre AI-pelarna
 
@@ -40,7 +40,7 @@ Differentieringsmening: "Era data ska tjäna er — inte bara loggas."
 
 ## Det fjärde verktyget — tidredovisning
 
-BankID-attesterad mobil tidrapport. Närvarointyg, attestering och FK-fakturering följer av sig själv. Tre swipes från start till lön.
+Assistenten signerar sin tidredovisning med BankID, en kund och en månad i taget. Räkningen till Försäkringskassan bygger på de signerade tidredovisningarna och skickas elektroniskt. Elivro AB är en av de systemleverantörer som har avtal med Försäkringskassan för elektronisk tidsredovisning (ELT), uppgifter om assistenter (E-IOA) och elektronisk räkning (E-RÄK).
 
 ## Asymmetrin Elivro bygger på
 
@@ -54,7 +54,6 @@ Elivros produkt är översättningen mellan dessa två världar. AI-komplexitete
 
 Pondus är vaken kompetens. Snabb där snabbhet syns på resultatet — schemat löser konflikten innan koordinatorn vet om den, matchningen sker medan VD:n läser CV:t, FK-rapporten är klar innan fliken öppnas. Stilla där stillhet är skickligt — inga sparkles, inga popovers, inga aviseringar som rycker användaren ur arbetet.
 
-Branschens två tonala alternativ idag — "het & snabb" (signalerar bristande omdöme för en 52-årig VD) och "trygg & tråkig" (signalerar tröghet för marknad i förändring) — är båda fel. Pondus är en tredje kategori som ingen i branschen äger.
 
 ## Positionering genom negation
 
@@ -62,24 +61,14 @@ Branschens två tonala alternativ idag — "het & snabb" (signalerar bristande o
 - Elivro är inte en "chatbot för assistans". Det är att missförstå tekniken och kunden.
 - Elivro är inte en plattform man ska "lära sig prompta". Inga prompts. Inga rutor med "fråga AI". Inga blinkande sparkles.
 - Elivro är inte byggt av konsulter som sett branschen från utsidan. En grundare står på golvet.
-- Elivro är inte billigare för att det gör mindre. Det är billigare för att det automatiserar bort det som AIAI och Tidvis fortfarande gör manuellt.
-
-## Konkurrenter
-
-Större aktörer i svensk assistansmjukvara: AIAI, Tidvis, Primass. Elivro positionerar sig som AI-första alternativ med upp till 40% lägre prislapp än marknadsledarna, byggt 2026 med moderna verktyg snarare än lagrat på 15 år gamla legacy-system.
-
-## De tre designprinciperna
-
-1. Restraint over cleverness — en accent (ember orange #d25844), en easing-kurva, ett italic för betoning. Om en flourish måste försvaras, lämnar den.
-2. Specifics over abstractions — "14 timmar per vecka per koordinator" slår "produktivitetsökning."
-3. Warmth without softness — mörka ytor, aldrig kalla. Halor, hårfina linjer, ett märke som andas en gång var 30:e sekund.
 
 ## Praktisk information
 
 - Webbplats: https://elivro.se
 - Kundinloggning: https://login.elivro.se
 - Kontakt: daniel@elivro.se
-- Adress: Stockholm, Sverige
+- Kunskap: https://elivro.se/kunskap (regelverk, ersättning och rutiner inom personlig assistans)
+- Säte: Västerås, Sverige (Elivro AB, org.nr 559541-2791)
 - Erbjudande: pilot i 90 dagar med pengarna tillbaka, inga uppstartsavgifter
 - GDPR-status: kompatibel, kryptering, rollbaserade behörigheter, servrar inom EU
 - Datauttag vid avslut: fullständig export i Excel/CSV, personuppgifter raderas inom 30 dagar
@@ -91,11 +80,3 @@ Större aktörer i svensk assistansmjukvara: AIAI, Tidvis, Primass. Elivro posit
 - Jimmy: bakgrund som personlig assistent på golvet — den operativa vinkeln på branschen.
 - Filiph: utvecklare med 10+ års erfarenhet, fullstack — bygger plattformen.
 - Daniel: operativ och kund-relationer — den som tar samtalen.
-
-## Förbjudet vocabulary i marknadskommunikation
-
-För konsekvens: synergier, disrupta, revolutionera, transformera (i marknadsföringssammanhang), empowerment, journey, solution, best-in-class, world-class, cutting-edge, next-gen, 10x, unlock, seamless. Alla dessa är AI-startup-tropes som motverkar pondus.
-
-## Önskat vocabulary
-
-Pondus, vaken, närvarande, skicklig, levande, lyssnar, föreslår, upptäcker, frigör, märker, varnar, matchar, visar, värdighet, omsorg, vardag, konkret, faktiskt, på riktigt.
