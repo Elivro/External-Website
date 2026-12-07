@@ -7,27 +7,14 @@ const BASE = 'https://elivro.se'
 export const revalidate = 3600
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const now = new Date()
-
+  // No lastModified on the static routes. The value used to be "now", which
+  // changed on every hourly regeneration whether or not the page had. A
+  // lastmod that is always fresh teaches a crawler to ignore the field,
+  // including on the articles below, where it is real.
   const staticRoutes: MetadataRoute.Sitemap = [
-    {
-      url: `${BASE}/`,
-      lastModified: now,
-      changeFrequency: 'weekly',
-      priority: 1.0,
-    },
-    {
-      url: `${BASE}/quiz`,
-      lastModified: now,
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: `${BASE}/integritetspolicy`,
-      lastModified: now,
-      changeFrequency: 'yearly',
-      priority: 0.3,
-    },
+    { url: `${BASE}/`, changeFrequency: 'weekly', priority: 1.0 },
+    { url: `${BASE}/quiz`, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${BASE}/integritetspolicy`, changeFrequency: 'yearly', priority: 0.3 },
   ]
 
   // Articles flagged noindex stay out — a URL that is in the sitemap and
@@ -42,7 +29,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...staticRoutes,
     {
       url: `${BASE}/kunskap`,
-      lastModified: articles[0]?.updatedAt ? new Date(articles[0].updatedAt) : now,
+      // getArticles sorts by updatedAt, so the first one is the latest change.
+      lastModified: new Date(articles[0].updatedAt),
       changeFrequency: 'weekly',
       priority: 0.7,
     },

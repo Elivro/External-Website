@@ -4,6 +4,7 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import { plainTitle } from '@/components/kunskap/EmphasisTitle'
 import { CATEGORY_LABEL, formatDate, getArticles, isRevised } from '@/lib/kunskap'
+import { pageMetadata } from '@/lib/seo'
 
 export const revalidate = 1800
 
@@ -19,22 +20,13 @@ export async function generateMetadata(): Promise<Metadata> {
   // Drafts do not count as content for indexing purposes.
   const empty = articles.filter((a) => !a.draft).length === 0
 
-  return {
-    alternates: { canonical: '/kunskap' },
-    title: 'Kunskap',
+  return pageMetadata({
+    title: 'Personlig assistans: regelverk, ersättning och rutiner',
     description:
-      'Regelverk, ersättningsnivåer och rutiner inom personlig assistans — skrivet för dig som driver verksamheten. Varje sida är daterad och skrivs om när reglerna ändras.',
-    robots: empty
-      ? { index: false, follow: true }
-      : { index: true, follow: true, googleBot: { index: true, follow: true, 'max-snippet': -1 } },
-    openGraph: {
-      type: 'website',
-      url: 'https://elivro.se/kunskap',
-      title: 'Kunskap — Elivro',
-      description:
-        'Regelverk, ersättningsnivåer och rutiner inom personlig assistans, skrivet för dig som driver verksamheten.',
-    },
-  }
+      'Regelverk, ersättningsnivåer och rutiner inom personlig assistans, skrivet för dig som driver verksamheten. Varje sida är daterad och skrivs om när reglerna ändras.',
+    path: '/kunskap',
+    noindex: empty,
+  })
 }
 
 export default async function KunskapIndex() {

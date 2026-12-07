@@ -148,7 +148,7 @@ second strong colour at the very top of a one-accent page.
   `.cjs`, because it uses `export default` ES module syntax)
 - **next/font/google** — Plus Jakarta Sans (display/headings), Inter
   (body/UI), Fraunces (italic accent inside `<em>`), JetBrains Mono (code,
-  URLs). Loaded in `app/(app)/layout.tsx`; Jakarta uses `display: 'optional'`
+  URLs). Loaded in `app/layout.tsx`; Jakarta uses `display: 'optional'`
   so the H1 paints immediately in the fallback.
 - **Framer Motion** — listed in `package.json` (v13) but **imported by
   nothing**. Dead dependency; safe to remove.
@@ -181,9 +181,20 @@ migrate the script to `eslint .`.
 
 ### Route groups
 
-- `app/(app)/` — public marketing surface. Layout renders `<html>`, `<body>`,
-  mounts `next/font` variable classes, attaches `DisplayFontSwitcher` in dev.
-  Canonical URLs are declared **per page**, never in the shared layout.
+- `app/layout.tsx` is the root layout: it renders `<html lang="sv">` and
+  `<body>`, mounts the `next/font` variable classes, and emits the two JSON-LD
+  blocks that are true on every page (Organization, WebSite). `app/not-found.tsx`
+  is the Swedish 404 for unmatched URLs and `notFound()`.
+- `app/(app)/` — the public marketing routes. The group has no layout of its
+  own.
+- **Per-page `<head>` goes through `pageMetadata()` in `lib/seo.ts`** — title,
+  description, canonical, Open Graph and Twitter from one call. Never put a
+  canonical or an `openGraph.url` in a layout: every child route inherits it.
+  Page-specific JSON-LD lives with its page (SoftwareApplication + Service on
+  the homepage, Article + BreadcrumbList on articles, FAQPage inside
+  `FAQSection`, so it only exists where the questions are visible).
+- The share image is `public/og-image.jpg`, a true 1200×630 JPEG. Keep it a
+  JPEG or PNG at that size; LinkedIn does not reliably render WebP.
 - Articles live in `content/kunskap/*.md`, read by `lib/kunskap.ts` and
   rendered by `app/(app)/kunskap/[slug]/page.tsx`. `draft: true` in the
   frontmatter hides a piece from the production deployment while keeping it
@@ -242,6 +253,11 @@ reading the class list.
 
 ### Other traps
 
+- **Text-colour utilities do nothing on an `<a>`.** `globals.css` has an
+  unlayered `a { color: inherit }`, so `text-paper` on a link is ignored, and
+  inside a light `data-surface` `.bg-ink` is forced transparent as well. An
+  ink button built as a link needs `bg-[var(--ink)]` and an inline
+  `style={{ color: '#FAFAF7' }}` (see `Navbar`, `app/not-found.tsx`).
 - **`rounded-md` is 10px**, not Tailwind's default 6px. The borderRadius
   scale is overridden in `tailwind.config.mjs`.
 - **Mono is the system's voice.** Body text and CTAs use Inter. Reach for

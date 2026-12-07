@@ -226,8 +226,25 @@
   transition: text-decoration-color 200ms var(--ease-out);
 }
 
-.kunskap-row:hover .kunskap-row-title {
+.kunskap-row:hover .kunskap-row-title,
+.kunskap-row:hover .kunskap-related-title {
   text-decoration-color: var(--line-strong);
+}
+
+/* "Läs också" under an article. The same row as the index, one step smaller:
+   it is a way onward, not a second headline. */
+.kunskap-related-title {
+  display: block;
+  font-family: var(--font-display), -apple-system, sans-serif;
+  font-size: clamp(18px, 1.5vw, 20px);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.014em;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 200ms var(--ease-out);
 }
 
 /* Section kicker — DESIGN.md §5. Plus Jakarta 500 / 12px / 0.18em / red.

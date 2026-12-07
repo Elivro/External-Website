@@ -14,6 +14,7 @@ dek: >-
   verksamheten, och vad som måste finnas på plats innan någon klistrar in något.
 seo:
   metaTitle: "ChatGPT och brukaruppgifter i personlig assistans"
+  metaDescription: "Uppgifter om en brukare är känsliga personuppgifter enligt GDPR. Det här måste finnas på plats innan någon i verksamheten klistrar in dem i ett AI-verktyg."
   noindex: false
 ---
 

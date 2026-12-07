@@ -38,3 +38,6 @@ audit/*.json
 
 # omvärldsbevakning: locally-held "already seen" ledger
 .omvarld-state.json
+
+# Screenshots from audit/snap-seo.mjs and friends. Regenerate, do not commit.
+audit/seo-*/

@@ -1,6 +1,7 @@
 /**
- * Single source of truth for the FAQ. Used by FAQSection (the visible UI)
- * and by the FAQPage JSON-LD in app/(app)/layout.tsx so the two never drift.
+ * Single source of truth for the FAQ. FAQSection renders both the visible
+ * questions and the FAQPage JSON-LD from this list, so the markup only exists
+ * on a page where the questions can actually be read.
  */
 
 export type FAQ = { question: string; answer: string }
