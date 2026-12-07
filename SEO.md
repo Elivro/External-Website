@@ -203,6 +203,9 @@ Things that need a login, a decision or a relationship. In order of effect.
       Search Console (Bing has view-only access to it), and
       `https://elivro.se/sitemap.xml` submitted. Bing says reports take up to
       48 hours to fill in. Bing's index also feeds Copilot and ChatGPT search.
+
+### This month
+
 - [ ] **Google Business Profile** for Elivro AB in Västerås. Category
       "Programvaruföretag". It puts the company name, address and site in the
       panel shown when someone searches "Elivro", and it is a trusted link.
