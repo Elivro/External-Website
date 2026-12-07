@@ -199,11 +199,10 @@ Things that need a login, a decision or a relationship. In order of effect.
 - [ ] **Request indexing** in Search Console (URL inspection) for each article
       on the day it is published. There is too little crawl activity on the
       site for discovery to be quick on its own.
-- [ ] **Bing Webmaster Tools.** Sign in, choose "Import from Google Search
-      Console". Two minutes. Bing's index also feeds Copilot and ChatGPT search.
-
-### This month
-
+- [x] **Bing Webmaster Tools.** Done 2026-12-07: `elivro.se` imported from
+      Search Console (Bing has view-only access to it), and
+      `https://elivro.se/sitemap.xml` submitted. Bing says reports take up to
+      48 hours to fill in. Bing's index also feeds Copilot and ChatGPT search.
 - [ ] **Google Business Profile** for Elivro AB in Västerås. Category
       "Programvaruföretag". It puts the company name, address and site in the
       panel shown when someone searches "Elivro", and it is a trusted link.
