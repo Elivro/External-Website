@@ -98,9 +98,25 @@ What it says:
   site by searching for what Elivro does. That is the gap the title change and
   the articles are aimed at, and the number to watch is impressions on queries
   that do not contain "elivro".
-- **Elivro is not first for its own name** (position 3.1). A Google Business
-  Profile and a LinkedIn company page are the usual fix, since they occupy the
-  brand result alongside the site.
+- **Elivro is first for its own name in Sweden.** The 3.1 average is pulled
+  down by a handful of foreign impressions and odd days; day by day the
+  position is 1.0 to 1.3, and a search for "elivro" on google.se shows
+  elivro.se first, then allabolag, a YouTube video, bolagsfakta, `elivro.net`
+  (an unrelated company with the same name), hitta.se and ratsit. There is no
+  company panel on the right. (An earlier version of this file said Elivro was
+  third for its own name. That was a misreading of the average.)
+- **92% of clicks are from phones** (195 of 211), and traffic went from near
+  zero in September to about four clicks a day from late October. People who
+  type a product's name into a phone are mostly existing users looking for the
+  login, so most of these clicks are probably assistants, not buyers. That is
+  an inference, not something Search Console shows.
+- **One external site links to elivro.se: crunchbase.com.** Links are the
+  weakest part of the site's standing, which is why the 2U link and the
+  profiles in the checklist matter.
+- **Google's AI summary for "elivro"** is built from elivro.se and Allabolag.
+  The Allabolag part describes the company as "digital byråverksamhet med
+  fokus på webbproduktion", which comes from the registered
+  verksamhetsbeskrivning at Bolagsverket.
 - **The 60 "not indexed" pages are not a problem with this site.** The property
   covers every subdomain, and the list is the app: login pages, font files and
   manifests on `login.`, `admin.`, `2u.` and `test-tenant.elivro.se`. Nothing
