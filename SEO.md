@@ -222,16 +222,24 @@ Things that need a login, a decision or a relationship. In order of effect.
 
 ### This month
 
-- [ ] **Google Business Profile** for Elivro AB in Västerås. Category
-      "Programvaruföretag". It puts the company name, address and site in the
-      panel shown when someone searches "Elivro", and it is a trusted link.
-      Verification is by postcard or video and takes one to two weeks.
+- [ ] **Google Business Profile.** Created 2026-12-07 on Filiph's Google
+      account: name "Elivro", category Software company, no storefront,
+      service area Sverige, phone and website filled in, mailing address
+      hidden from the public. **Not verified yet**, so it does not show in
+      search. The only method Google offers is a business video: open
+      business.google.com on a phone, choose the profile and record the
+      video. Google asks it to show "your location, equipment and proof of
+      management", and says it is used only for verification and not shown
+      publicly.
 - [ ] **LinkedIn company page.** Make sure it exists, links to `elivro.se`,
       and uses the same one-line description as the site. Then add its URL to
       `sameAs` in `app/layout.tsx`.
-- [ ] **Ask 2U Assistans for a link.** One line on their site, "Vi använder
-      Elivro", linking to `elivro.se`. A link from a real anordnare's own
-      domain is the most relevant one available.
+- [ ] **Ask 2U Assistans for a link to elivro.se.** Their page
+      `2uassistans.se/assistent-2u` has a button to `2u.elivro.se`, which is
+      the assistants' login and redirects to a `noindex` page, so it passes
+      nothing to this site. Ask for one sentence with a text link to
+      `https://elivro.se/`, for example on "Om oss": "Vi arbetar i Elivro, ett
+      verksamhetssystem för personlig assistans." Keep the login button.
 - [ ] **Check the Försäkringskassan listing.** Elivro AB is on the list of
       systemleverantörer (read 2026-12-07) as "Elivro AB (elivro.se)". The
       domain is written as plain text there. Ask whether it can be a link.
