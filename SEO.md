@@ -6,6 +6,10 @@ Written 2026-12-07 from an audit of the production build and of the live site.
 Four parts: what the audit found, which searches to aim for, what was written,
 and the checklist of things only a person with the accounts can do.
 
+**Status 2026-12-07:** merged to master as
+[Elivro/External-Website#5](https://github.com/Elivro/External-Website/pull/5)
+and live on elivro.se. The six articles are still drafts.
+
 **The short version.** The site was technically close to fine and is now
 clean. It does not rank because it has almost nothing to rank *with*: the live
 sitemap lists three URLs (home, quiz, privacy policy), and every `/kunskap`
@@ -66,6 +70,47 @@ recommended course on all of them (2026-12-07). What that meant:
 | 4 | The H1 is "Framtidens assistansbolag byggs med AI." and contains no search phrase. | **Keep it.** The title tag and meta description now carry "verksamhetssystem för personlig assistans", and those weigh more than the H1. The headline is doing a brand job that a keyword would weaken. Revisit only if Search Console shows the homepage stuck on page two for that phrase after a quarter. |
 | 5 | `FAQSection` is unmounted. | **Leave it unmounted for now.** Its answers make product promises nobody has re-checked since it was hidden ("2–4 veckor", "raderas inom 30 dagar"), and its styling predates Brand Kit v4. Worth bringing back as its own small task: verify the six answers, restyle, mount. The gain is long-tail text; Google no longer shows FAQ rich results for commercial sites. |
 | 6 | `public/elivro-macbook-color.webp` is unreferenced. | **Keep the file.** It was the share image until this change, so any link posted before now uses it as its preview. Deleting it breaks those cards and saves 200 kB. |
+
+---
+
+## 1b. Baseline from Search Console
+
+Search Console was already set up: `elivro.se` is a verified Domain property
+and the sitemap was submitted on 2026-08-24. These are the numbers the work
+above starts from. Read 2026-12-07, period 5 September to 4 December 2026.
+
+| | |
+|---|---|
+| Clicks | 211 |
+| Impressions | 388 |
+| Average position | 3.0 |
+| Indexed pages | 2 (`/` and `/integritetspolicy`) |
+
+| Query | Clicks | Impressions | Position |
+|---|---|---|---|
+| elivro | 118 | 168 | 3.1 |
+| mobilapp assistansanordnare | 0 | 4 | 24.8 |
+| elivros, eliveos, elvro, elyvro (misspellings) | 0 | 5 | 2 to 4 |
+
+What it says:
+
+- **Every click is a search for the company name.** Nobody has yet found the
+  site by searching for what Elivro does. That is the gap the title change and
+  the articles are aimed at, and the number to watch is impressions on queries
+  that do not contain "elivro".
+- **Elivro is not first for its own name** (position 3.1). A Google Business
+  Profile and a LinkedIn company page are the usual fix, since they occupy the
+  brand result alongside the site.
+- **The 60 "not indexed" pages are not a problem with this site.** The property
+  covers every subdomain, and the list is the app: login pages, font files and
+  manifests on `login.`, `admin.`, `2u.` and `test-tenant.elivro.se`. Nothing
+  on the marketing site is wrongly excluded.
+- **One thing in that list is worth a decision in the app, not here:** the
+  public job ads at `2u.elivro.se/jobb/…` carry `noindex`, so they cannot
+  appear in Google or in Google for Jobs.
+
+The homepage was re-submitted for indexing on 2026-12-07, after the new title
+went live.
 
 ---
 
@@ -149,12 +194,11 @@ Things that need a login, a decision or a relationship. In order of effect.
       `ÖPPNA PUNKTER` block, fixes or confirms, deletes `draft: true`, merges.
       Start with `redovisa-utford-assistans-forsakringskassan`. Six drafts are
       waiting; nothing else on this list matters as much.
-- [ ] **Google Search Console.** Add `elivro.se` as a *Domain* property
-      (verifies via a DNS TXT record, covers `www` and both protocols). Then
-      Sitemaps → submit `https://elivro.se/sitemap.xml`.
-- [ ] **Request indexing** in Search Console (URL inspection) for the homepage
-      and for each article as it is published. There is too little crawl
-      activity on the site for discovery to be quick on its own.
+- [x] **Google Search Console.** Already in place: Domain property, sitemap
+      submitted 2026-08-24. Homepage re-submitted 2026-12-07.
+- [ ] **Request indexing** in Search Console (URL inspection) for each article
+      on the day it is published. There is too little crawl activity on the
+      site for discovery to be quick on its own.
 - [ ] **Bing Webmaster Tools.** Sign in, choose "Import from Google Search
       Console". Two minutes. Bing's index also feeds Copilot and ChatGPT search.
 
