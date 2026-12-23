@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react'
 import Image from 'next/image'
 import { QuizState, QuizAnswers } from '@/types/quiz'
 import { QUIZ_QUESTIONS } from '@/lib/quiz-utils'
+import { recordStep } from '@/lib/visit/recorder'
 
 interface QuizQuestionProps {
   currentQuestionIndex: number
@@ -31,6 +32,8 @@ export default function QuizQuestion({ currentQuestionIndex, answers, onNext }: 
 
   const handleSelect = (index: number) => {
     setSelectedIndex(index)
+    // Which question was answered, never which answer.
+    recordStep('quiz_answer', String(currentQuestionIndex + 1))
     const selectedOption = currentQuestion.options[index]
 
     setTimeout(() => {
@@ -53,7 +56,7 @@ export default function QuizQuestion({ currentQuestionIndex, answers, onNext }: 
   if (!currentQuestion) return null
 
   return (
-    <div className="min-h-screen flex items-center bg-ink">
+    <div className="min-h-screen flex items-center bg-ink text-fg">
       <div className="w-full">
         <div className="grid grid-cols-1 lg:grid-cols-12 min-h-screen">
 
@@ -110,7 +113,7 @@ export default function QuizQuestion({ currentQuestionIndex, answers, onNext }: 
                 </p>
               )}
 
-              <div className="space-y-3" key={currentQuestion.id}>
+              <div className="space-y-3" key={currentQuestion.id} data-besok="nej">
                 {currentQuestion.options.map((option, index) => {
                   const isSelected = selectedIndex === index
                   return (

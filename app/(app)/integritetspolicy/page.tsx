@@ -2,9 +2,10 @@
 
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
+import { ConsentLink } from '@/components/ConsentBanner'
 
 export default function IntegritetspolicyPage() {
-  const linkClass = 'text-fg hover:text-accent underline underline-offset-2 transition-colors ease-obsidian duration-obs-sm'
+  const linkClass = 'text-fg hover:text-accent underline! underline-offset-2 transition-colors ease-obsidian duration-obs-sm'
   const sectionTitleClass = 'font-serif text-2xl md:text-3xl font-normal text-fg leading-[1.2] mb-4'
   const bodyClass = 'text-fg-soft leading-[1.55]'
   const strongClass = 'text-fg font-medium'
@@ -12,7 +13,7 @@ export default function IntegritetspolicyPage() {
   return (
     <>
       <Navbar />
-      <main className="min-h-screen bg-ink text-fg pt-24">
+      <main className="policy-page min-h-screen bg-ink text-fg pt-24">
         {/* Header */}
         <div className="border-b border-edge">
           <div className="max-w-4xl mx-auto px-6 py-16">
@@ -21,7 +22,7 @@ export default function IntegritetspolicyPage() {
               Integritetspolicy
             </h1>
             <p className="font-mono text-[11px] tracking-[0.12em] uppercase text-fg-muted">
-              Senast uppdaterad: 2 november 2026
+              Senast uppdaterad: 23 december 2026
             </p>
           </div>
         </div>
@@ -58,14 +59,43 @@ export default function IntegritetspolicyPage() {
                 <li className="pl-4 relative"><span aria-hidden="true" className="absolute left-0 top-[0.65em] w-2 h-px bg-fg-muted" /><strong className={strongClass}>E-postadress</strong> — för att kunna kontakta dig angående demon</li>
                 <li className="pl-4 relative"><span aria-hidden="true" className="absolute left-0 top-[0.65em] w-2 h-px bg-fg-muted" /><strong className={strongClass}>Telefonnummer</strong> — för att kunna boka in demon</li>
               </ul>
-              <p className={bodyClass}>
-                Vi använder även Google Analytics för att samla in anonymiserad besöksstatistik via cookies.
-                Du kan välja att acceptera eller avvisa cookies via bannern på vår webbplats.
-              </p>
-              <p className={`${bodyClass} mt-4`}>
+              <p className={`${bodyClass} mb-8`}>
                 Har vi kontaktat dig i säljsyfte utan att du hört av dig först, läs{' '}
                 <a href="#saljkontakt" className={linkClass}>avsnitt 4</a>.
               </p>
+              <div id="statistik" className="scroll-mt-28">
+                <h3 className="font-serif text-xl font-medium text-fg leading-[1.3] mb-3">Statistik över besök</h3>
+                <p className={`${bodyClass} mb-4`}>
+                  När du kommer till webbplatsen frågar vi om vi får föra statistik över ditt besök.{' '}
+                  <strong className={strongClass}>Säger du ja</strong> sparar vi vilka sidor och delar av startsidan du
+                  läser, vilka knappar och länkar du klickar på, hur länge du är här, om du har varit här förut, om du
+                  använder mobil, surfplatta eller dator och vilken webbplats eller kampanj du kom från. Vi ser att
+                  demoformuläret eller quizet öppnas, hur långt du kommer och om det skickas, men statistiken innehåller
+                  aldrig vad du skriver eller svarar, ditt namn eller din IP-adress.
+                </p>
+                <p className={`${bodyClass} mb-4`}>
+                  <strong className={strongClass}>Säger du nej, eller inte svarar,</strong> sparas inget av detta. Då
+                  räknar vi bara att en sida har öppnats, inget om vem som öppnade den. Ditt svar ligger kvar i din
+                  webbläsare så att vi slipper fråga igen.
+                </p>
+                <p className={`${bodyClass} mb-4`}>
+                  <strong className={strongClass}>Varför vi gör det.</strong> För att förstå vad som är till hjälp på
+                  webbplatsen och göra den bättre. Den rättsliga grunden är ditt samtycke (artikel 6.1 a GDPR), som också
+                  gäller det vi sparar i din webbläsare för att hålla ihop besöket.
+                </p>
+                <p className={`${bodyClass} mb-4`}>
+                  <strong className={strongClass}>Var och hur länge.</strong> Statistiken lagras hos DigitalOcean inom EU.
+                  Stegen i ett besök raderas efter 90 dagar, sammanfattningen av besöket och räkningen av öppnade sidor
+                  efter 13 månader. Vi tar hjälp av AI från Anthropic för att hitta mönster i besöken.
+                  Anthropic är ett amerikanskt företag, så statistiken kan föras över till USA.
+                </p>
+                <p className={bodyClass}>
+                  <strong className={strongClass}>Du kan ändra dig när du vill.</strong>{' '}
+                  <ConsentLink className={linkClass}>Ändra ditt val om statistik</ConsentLink> här eller längst ner på
+                  sidan. Säger du nej slutar vi direkt och tar bort det som ligger i din webbläsare. Statistiken
+                  innehåller inget som pekar ut dig, så vi kan normalt inte leta fram ett enskilt besök i efterhand.
+                </p>
+              </div>
             </section>
 
             <section>
@@ -139,7 +169,8 @@ export default function IntegritetspolicyPage() {
               <ul className={`${bodyClass} space-y-2 mb-4`}>
                 <li className="pl-4 relative"><span aria-hidden="true" className="absolute left-0 top-[0.65em] w-2 h-px bg-fg-muted" /><strong className={strongClass}>Resend</strong> — e-postleverans för demoförfrågningar</li>
                 <li className="pl-4 relative"><span aria-hidden="true" className="absolute left-0 top-[0.65em] w-2 h-px bg-fg-muted" /><strong className={strongClass}>Google Workspace</strong> — säker lagring av e-postkommunikation</li>
-                <li className="pl-4 relative"><span aria-hidden="true" className="absolute left-0 top-[0.65em] w-2 h-px bg-fg-muted" /><strong className={strongClass}>Google Analytics</strong> — anonymiserad besöksstatistik (endast med ditt samtycke)</li>
+                <li className="pl-4 relative"><span aria-hidden="true" className="absolute left-0 top-[0.65em] w-2 h-px bg-fg-muted" /><strong className={strongClass}>DigitalOcean</strong> — lagring av besöksstatistik inom EU</li>
+                <li className="pl-4 relative"><span aria-hidden="true" className="absolute left-0 top-[0.65em] w-2 h-px bg-fg-muted" /><strong className={strongClass}>Anthropic</strong> — AI-analys av besöksstatistik (endast med ditt samtycke)</li>
                 <li className="pl-4 relative"><span aria-hidden="true" className="absolute left-0 top-[0.65em] w-2 h-px bg-fg-muted" /><strong className={strongClass}>Vercel</strong> — webbhosting</li>
               </ul>
               <p className={`${bodyClass} mb-4`}>
@@ -149,6 +180,8 @@ export default function IntegritetspolicyPage() {
               </p>
               <p className={bodyClass}>
                 <strong className={strongClass}>Lagringstid:</strong> Vi lagrar dina personuppgifter tills du begär att de raderas.
+                Besöksstatistiken har egna tider, se{' '}
+                <a href="#statistik" className={linkClass}>avsnitt 2</a>.{' '}
                 Kontakta oss på{' '}
                 <a href="mailto:daniel@elivro.se" className={linkClass}>daniel@elivro.se</a>{' '}
                 för att radera dina uppgifter.
@@ -212,7 +245,7 @@ export default function IntegritetspolicyPage() {
 
             <div className="mt-16 pt-8 border-t border-edge">
               <p className="font-mono text-[11px] tracking-[0.12em] uppercase text-fg-muted">
-                Denna integritetspolicy uppdaterades senast den 2 november 2026 och gäller för Elivro AB:s
+                Denna integritetspolicy uppdaterades senast den 23 december 2026 och gäller för Elivro AB:s
                 behandling av personuppgifter.
               </p>
             </div>

@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import Image from 'next/image'
+import { recordStep } from '@/lib/visit/recorder'
 import { QuizState } from '@/types/quiz'
 
 interface QuizIntroProps {
@@ -20,11 +21,12 @@ export default function QuizIntro({ onNext }: QuizIntroProps) {
   }, [])
 
   const handleStart = () => {
+    recordStep('quiz_start')
     onNext({ currentStep: 'questions', currentQuestionIndex: 0 })
   }
 
   return (
-    <div className="min-h-screen flex items-center bg-ink">
+    <div className="min-h-screen flex items-center bg-ink text-fg">
       <div className="w-full">
         <div className="grid grid-cols-1 lg:grid-cols-12 min-h-screen">
 
@@ -101,7 +103,7 @@ export default function QuizIntro({ onNext }: QuizIntroProps) {
                 }}
               >
                 Vi behandlar dina uppgifter med respekt.{' '}
-                <a href="/integritetspolicy" className="text-fg-soft hover:text-accent underline underline-offset-2 transition-colors ease-obsidian duration-obs-sm">
+                <a href="/integritetspolicy" className="text-fg-soft hover:text-accent underline! underline-offset-2 transition-colors ease-obsidian duration-obs-sm">
                   Läs vår integritetspolicy
                 </a>.
               </p>

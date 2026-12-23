@@ -3,7 +3,7 @@ import { chromium } from 'playwright'
 const browser = await chromium.launch()
 const ctx = await browser.newContext({ viewport: { width: 1440, height: 1100 }, deviceScaleFactor: 2 })
 const page = await ctx.newPage()
-await page.addInitScript(() => { try { localStorage.setItem('cookie-consent', 'declined') } catch {} })
+await page.addInitScript(() => { try { localStorage.setItem('elivro-samtycke', JSON.stringify({ v: 1, svar: 'nej' })) } catch {} })
 await page.goto('http://localhost:3002', { waitUntil: 'networkidle' })
 await page.waitForTimeout(700)
 await page.addStyleTag({ content: `nav[class*="fixed"],nav[class*="sticky"]{position:static!important}` })

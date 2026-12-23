@@ -3,12 +3,14 @@
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import ElivroLogo from './ElivroLogo'
+import { ConsentLink } from './ConsentBanner'
 import { scrollToSection } from '@/lib/scroll-utils'
 import { revealStyle, useIntersectionObserver } from '@/hooks/useIntersectionObserver'
 
 type LinkItem =
   | { label: string; href: string }
   | { label: string; section: string }
+  | { label: string; consent: true }
 
 const PRODUKT: LinkItem[] = [
   { label: 'Produkt', section: 'product' },
@@ -24,6 +26,7 @@ const FORETAG: LinkItem[] = [
 
 const REGELEFTERLEVNAD: LinkItem[] = [
   { label: 'GDPR', href: '/integritetspolicy' },
+  { label: 'Ditt val om statistik', consent: true },
 ]
 
 function FooterColumn({ eyebrow, items }: { eyebrow: string; items: LinkItem[] }) {
@@ -58,6 +61,13 @@ function FooterColumn({ eyebrow, items }: { eyebrow: string; items: LinkItem[] }
                 >
                   {item.label}
                 </a>
+              </li>
+            )
+          }
+          if ('consent' in item) {
+            return (
+              <li key={item.label}>
+                <ConsentLink className={`${linkClass} text-left`}>{item.label}</ConsentLink>
               </li>
             )
           }

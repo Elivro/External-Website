@@ -8,7 +8,7 @@ await fs.mkdir(OUT_DIR, { recursive: true })
 const browser = await chromium.launch()
 const ctx = await browser.newContext({ viewport: { width: 414, height: 1000 }, deviceScaleFactor: 2 })
 const page = await ctx.newPage()
-await page.addInitScript(() => { try { localStorage.setItem('cookie-consent', 'declined') } catch {} })
+await page.addInitScript(() => { try { localStorage.setItem('elivro-samtycke', JSON.stringify({ v: 1, svar: 'nej' })) } catch {} })
 await page.goto(URL, { waitUntil: 'networkidle' })
 await page.waitForTimeout(700)
 

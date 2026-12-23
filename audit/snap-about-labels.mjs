@@ -12,7 +12,7 @@ const ctx = await browser.newContext({
 })
 const page = await ctx.newPage()
 await page.addInitScript(() => {
-  try { localStorage.setItem('cookie-consent', 'declined') } catch {}
+  try { localStorage.setItem('elivro-samtycke', JSON.stringify({ v: 1, svar: 'nej' })) } catch {}
 })
 await page.goto(URL, { waitUntil: 'networkidle' })
 await page.waitForTimeout(700)

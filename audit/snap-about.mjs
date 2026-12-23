@@ -22,7 +22,7 @@ for (const vp of VIEWPORTS) {
 
   // Pre-set cookie consent so the banner never shows.
   await page.addInitScript(() => {
-    try { localStorage.setItem('cookie-consent', 'declined') } catch {}
+    try { localStorage.setItem('elivro-samtycke', JSON.stringify({ v: 1, svar: 'nej' })) } catch {}
   })
 
   await page.goto(URL, { waitUntil: 'networkidle' })

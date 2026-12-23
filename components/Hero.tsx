@@ -40,10 +40,10 @@ export default function Hero() {
             <h1 className="relative z-10 hero-title mb-6 max-w-none text-ink lg:mb-7 lg:max-w-[10.5ch]">
               <span style={rise(0, { '--rise-blur': '12px', '--rise-y': '14px' })} className="elv-line elv-rise">
                 Framtidens
-              </span>
+              </span>{' '}
               <span style={rise(0, { '--rise-blur': '12px', '--rise-y': '14px' })} className="elv-line elv-rise">
                 assistansbolag
-              </span>
+              </span>{' '}
               <span style={rise(70, { '--rise-blur': '12px', '--rise-y': '14px' })} className="elv-line elv-rise hero-title-gradient">
                 byggs med AI.
               </span>
@@ -63,22 +63,6 @@ export default function Hero() {
             </p>
 
             <div
-              style={rise(300)}
-              className="hero-mobile-art relative z-0 elv-rise md:hidden"
-              aria-hidden="true"
-            >
-              <Image
-                src="/brand-assets/hero-mobile-illustration.jpg"
-                alt=""
-                fill
-                priority
-                quality={85}
-                sizes="(max-width: 480px) 100vw, 768px"
-                className="hero-mobile-art-image object-contain"
-              />
-            </div>
-
-            <div
               style={rise(390)}
               className="hero-cta-row relative z-10 elv-rise flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center"
             >
@@ -95,6 +79,23 @@ export default function Hero() {
               <Link href="#features" className="hero-secondary group w-full justify-center sm:w-auto md:justify-start">
                 Upptäck elivro
               </Link>
+            </div>
+
+            {/* Phones: under the buttons, so both are in view on a small screen. */}
+            <div
+              style={rise(300)}
+              className="hero-mobile-art relative z-0 elv-rise md:hidden"
+              aria-hidden="true"
+            >
+              <Image
+                src="/brand-assets/hero-mobile-illustration.jpg"
+                alt=""
+                fill
+                priority
+                quality={85}
+                sizes="(max-width: 480px) 100vw, 768px"
+                className="hero-mobile-art-image object-contain"
+              />
             </div>
 
             <div style={rise(470)} className="relative z-10 hero-proof-list elv-rise mt-8 grid max-w-[900px] grid-cols-1 gap-4 text-[17px] leading-[1.35] text-n-700 sm:mt-9 sm:flex sm:flex-wrap sm:gap-x-8 sm:gap-y-4">
