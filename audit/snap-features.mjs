@@ -10,7 +10,7 @@ const browser = await chromium.launch()
 async function shotFeatures(name, width, height, expandFirst) {
   const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 2 })
   const page = await ctx.newPage()
-  await page.addInitScript(() => { try { localStorage.setItem('cookie-consent', 'declined') } catch {} })
+  await page.addInitScript(() => { try { localStorage.setItem('elivro-samtycke', JSON.stringify({ v: 1, svar: 'nej' })) } catch {} })
   await page.goto(URL, { waitUntil: 'networkidle' })
   await page.waitForTimeout(700)
   await page.addStyleTag({ content: `nav[class*="fixed"],nav[class*="sticky"]{position:static!important}` })

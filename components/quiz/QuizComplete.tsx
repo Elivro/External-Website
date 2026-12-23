@@ -16,7 +16,7 @@ export default function QuizComplete() {
   }, [router])
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-ink px-4">
+    <div className="min-h-screen flex items-center justify-center bg-ink px-4 text-fg">
       <div className="text-center max-w-md">
 
         <p

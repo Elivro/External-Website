@@ -219,8 +219,22 @@ alternates light and dark; Hero is light, LogoStrip (Susanne) opens dark.
 only the eleven above actually render.
 
 The rest of `components/` is shared plumbing (`Navbar`, `Footer`,
-`DemoModal`, `CookieConsent`, `ElivroLogo`, `FadeSection`, `AnimatedText`,
-`ScrollThread`, `GoogleAnalytics`, `DisplayFontSwitcher`).
+`DemoModal`, `ConsentBanner`, `VisitRecorder`, `ElivroLogo`, `FadeSection`, `AnimatedText`,
+`ScrollThread`, `DisplayFontSwitcher`).
+
+### Visitor statistics
+
+Kept in Basen (Intranet repo, `/internal/website`), not in Google or Vercel Analytics.
+
+- `ConsentBanner` asks; **nothing about a visit is stored or sent before a yes** (LEK 9 kap. 28 §).
+  Yes and no must stay equally easy and look alike, and `ConsentLink` must be reachable on every page.
+- `lib/visit/visit.ts` = the rules (tested, `npm test`), `recorder.ts` = the browser side,
+  `app/(app)/api/besok` hands it to Basen. The shape is a contract: change `lib/website/contract.ts`
+  in Basen first. Recording something new also needs a new `CONSENT_VERSION` and the privacy policy.
+- Put `data-besok="nej"` around anything whose clicks must not be recorded (the quiz answers).
+- `proxy.ts` counts page opens for everyone: the path only, never who.
+- `?intern=1` leaves a device out of the statistics, `?intern=0` takes it back in.
+- Env: `BASEN_WEBSITE_URL`, `BASEN_WEBSITE_TOKEN`. Without them nothing is sent.
 
 ### Where things live
 

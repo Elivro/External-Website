@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react'
 import { X } from 'lucide-react'
+import { recordStep } from '@/lib/visit/recorder'
 
 interface DemoModalProps {
   isOpen: boolean
@@ -20,6 +21,7 @@ export default function DemoModal({ isOpen, onClose }: DemoModalProps) {
   const modalRef = useRef<HTMLDivElement>(null)
   const firstInputRef = useRef<HTMLInputElement>(null)
   const formOpenTimeRef = useRef<number>(0)
+  const sentRef = useRef(false)
 
   useEffect(() => {
     const handleEscape = (e: KeyboardEvent) => {
@@ -51,6 +53,16 @@ export default function DemoModal({ isOpen, onClose }: DemoModalProps) {
     if (isOpen) formOpenTimeRef.current = Date.now()
   }, [isOpen])
 
+  // Statistics (only with the visitor's yes): that the form was opened, sent or closed, never what is in it.
+  useEffect(() => {
+    if (!isOpen) return
+    sentRef.current = false
+    recordStep('demo_open')
+    return () => {
+      if (!sentRef.current) recordStep('demo_close')
+    }
+  }, [isOpen])
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     if (honeypot) return
@@ -66,6 +78,8 @@ export default function DemoModal({ isOpen, onClose }: DemoModalProps) {
       const data = await response.json()
       if (!response.ok) throw new Error(data.error || 'Ett fel uppstod')
 
+      sentRef.current = true
+      recordStep('demo_sent')
       setIsSubmitting(false)
       setSubmitted(true)
 

@@ -18,7 +18,7 @@ await page.evaluate(() => document.fonts.ready)
 // logo, the headline, the lead and the brand object.
 await page.addStyleTag({
   content: `
-    .hero-banner, [role="dialog"], .cookie-consent, .hero-scroll-cue,
+    .hero-banner, [role="dialog"], .consent-banner, .hero-scroll-cue,
     nav .nav-link, nav a[href^="https://login"], nav button,
     .hero-cta-row, .hero-proof-list { display: none !important; }
     /* With the buttons gone the hero is shorter than the card. */

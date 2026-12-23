@@ -156,8 +156,16 @@ export default function Navbar() {
             </button>
           </div>
 
-          {/* Mobile menu trigger */}
-          <div className="flex md:hidden">
+          {/* Phones: most visitors come to log in, so that link is always in sight; the menu holds the rest. */}
+          <div className="flex items-center gap-1.5 md:hidden">
+            <a
+              href="https://login.elivro.se"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[44px] items-center whitespace-nowrap rounded-pill border border-line-strong bg-paper-card/45 px-4 font-display text-[15px] font-medium text-ink transition-colors duration-fast ease-out hover:border-ink hover:bg-paper-card"
+            >
+              Logga in
+            </a>
             <button
               type="button"
               ref={triggerRef}
@@ -208,14 +216,6 @@ export default function Navbar() {
               Kunskap
             </a>
           )}
-          <a
-            href="https://login.elivro.se"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="block w-full px-4 py-2.5 text-base font-sans text-n-700 hover:bg-paper-soft hover:text-ink rounded-md transition-colors duration-fast ease-out"
-          >
-            Logga in
-          </a>
           <button
             type="button"
             onClick={openDemo}

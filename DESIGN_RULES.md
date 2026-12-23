@@ -217,12 +217,11 @@ All consume Obsidian tokens; no legacy color references remain.
 | `FAQSection.tsx` | Hairline-divided accordion. Active question turns ember; +/- circle reverses contrast on open. |
 | `CTA.tsx` | Demo form section. Two-column: copy left, ink-lift card form right. Hairline list of de-risking facts. |
 | `DemoModal.tsx` | `sh-hero`-class modal, ink/85 backdrop (no blur). |
-| `CookieConsent.tsx` | Bottom-right ink-card pill. Single ember accept, ghost decline. |
+| `ConsentBanner.tsx` | White card at the bottom. Yes and no look the same: the law asks for it. |
 | `Footer.tsx` | Dark, hairline top, mono eyebrows, ember-on-hover links. |
 | `SectionDivider.tsx` | A 1px hairline rule. Replaces the old organic-pebble graphic. |
 | `AnimatedText.tsx` | Word-by-word fade. Purple gradient feature dropped — `emphasisWord` now wraps in italic `<em>` instead. |
 | `FadeSection.tsx` | Scroll-driven opacity wrapper. Token-agnostic. |
-| `GoogleAnalytics.tsx` | GA script loader, gated on cookie consent. Token-agnostic. |
 | `DisplayFontSwitcher.tsx` | Dev-only bottom-right pill that flips `[data-display]` between Fraunces / Instrument Serif / Newsreader / Bodoni Moda via `?font=` URL param or localStorage. Gated on `NODE_ENV !== 'production'`. |
 | `quiz/QuizIntro.tsx` · `QuizQuestion.tsx` · `QuizEmailCapture.tsx` · `QuizComplete.tsx` · `QuizProgress.tsx` | Six-question quiz flow. All on dark Obsidian, ember single-CTA pattern, mono progress and counters. |
 
@@ -388,7 +387,7 @@ per step, in this order, no skipping:
    delete dead `--font-logo`.
 3. **Font swap scaffolding.** `next/font` setup with the switcher per § "Font swap scaffolding."
 4. **Component reskin, in this order** — each is one PR-sized change:
-   `Navbar` → `Hero` → `Features` → `CTA` → `DemoModal` → `CookieConsent`
+   `Navbar` → `Hero` → `Features` → `CTA` → `DemoModal` → `ConsentBanner`
    → `quiz/*`. Verify in browser after each.
 5. **Build the three new components** from `website-feedback.md` priorities:
    `LiveTicker`, `ProofOfLifeMock`, `SystemDoesItself`. Add to `app/page.tsx`.

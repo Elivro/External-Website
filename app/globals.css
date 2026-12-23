@@ -1573,6 +1573,46 @@ textarea::placeholder {
                    as accent because red dies on dark.
    ============================================ */
 
+/* "Personuppgiftsansvarig" at the normal size is wider than a phone and stretched the whole page. */
+@media (max-width: 639px) {
+  .policy-page h2 {
+    font-size: clamp(24px, 7vw, 30px);
+  }
+}
+
+/* The question about statistics (components/ConsentBanner.tsx). In the HTML of every page; shown
+   only while <html data-samtycke="fraga">, which lib/visit/consent.ts sets before the first paint.
+   Below the demo dialog (z-100). */
+.consent-banner {
+  display: none;
+  position: fixed;
+  z-index: 50;
+  right: 12px;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  left: 12px;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 12px 11px 15px;
+  border: 1px solid var(--line-strong);
+  border-radius: 18px;
+  background: var(--paper-card);
+  box-shadow: 0 18px 44px -18px rgba(17, 17, 17, 0.32);
+  outline: none;
+}
+[data-samtycke="fraga"] .consent-banner {
+  display: flex;
+}
+@media (min-width: 640px) {
+  .consent-banner {
+    right: 24px;
+    bottom: 24px;
+    left: auto;
+    width: min(640px, calc(100vw - 48px));
+    gap: 24px;
+    padding: 16px 18px 16px 22px;
+  }
+}
+
 [data-surface="light"] {
   background: var(--paper);
   color: var(--ink);

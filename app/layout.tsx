@@ -1,11 +1,12 @@
 import type { Metadata } from 'next'
 import { Inter, Fraunces, JetBrains_Mono, Plus_Jakarta_Sans } from 'next/font/google'
 import './globals.css'
-import CookieConsent from '@/components/CookieConsent'
+import ConsentBanner from '@/components/ConsentBanner'
+import VisitRecorder from '@/components/VisitRecorder'
 import { SiteProvider } from '@/components/SiteContext'
 import { getArticles } from '@/lib/kunskap'
 import { OG_IMAGE, ORG_ID, ORG_LOGO, SITE_NAME, SITE_URL, WEBSITE_ID } from '@/lib/seo'
-import { Analytics } from '@vercel/analytics/next'
+import { CONSENT_SCRIPT } from '@/lib/visit/consent'
 
 /* =============================================================
    FONT LOADING — Brand Kit v4
@@ -160,8 +161,11 @@ export default async function RootLayout({
       data-scroll-behavior="smooth"
       className={fontVariables}
       style={{ backgroundColor: '#FAFAF7', colorScheme: 'light' }}
+      // CONSENT_SCRIPT sets data-samtycke before React starts.
+      suppressHydrationWarning
     >
       <head>
+        <script dangerouslySetInnerHTML={{ __html: CONSENT_SCRIPT }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationLd) }}
@@ -179,8 +183,8 @@ export default async function RootLayout({
           Hoppa till innehåll
         </a>
         <SiteProvider value={{ hasKunskap }}>{children}</SiteProvider>
-        <CookieConsent />
-        <Analytics />
+        <ConsentBanner />
+        <VisitRecorder />
       </body>
     </html>
   )

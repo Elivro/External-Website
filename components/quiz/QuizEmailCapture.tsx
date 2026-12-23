@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
+import { recordStep } from '@/lib/visit/recorder'
 import { QuizState } from '@/types/quiz'
 
 interface QuizEmailCaptureProps {
@@ -55,6 +56,8 @@ export default function QuizEmailCapture({ state, onNext }: QuizEmailCaptureProp
       const data = await response.json()
       if (!response.ok) throw new Error(data.error || 'Ett fel uppstod')
 
+      recordStep('quiz_sent')
+
       onNext({ currentStep: 'complete', company, email })
     } catch (err) {
       console.error('Form submission error:', err)
@@ -69,7 +72,7 @@ export default function QuizEmailCapture({ state, onNext }: QuizEmailCaptureProp
     'font-sans text-sm transition-colors ease-obsidian duration-obs-sm'
 
   return (
-    <div className="min-h-screen flex items-center bg-ink">
+    <div className="min-h-screen flex items-center bg-ink text-fg">
       <div className="w-full">
         <div className="grid grid-cols-1 lg:grid-cols-12 min-h-screen">
 
@@ -154,7 +157,7 @@ export default function QuizEmailCapture({ state, onNext }: QuizEmailCaptureProp
                   />
                   <span className="text-fg-soft text-sm leading-[1.55]">
                     Jag godkänner att Elivro sparar mina uppgifter för att skicka en personlig bedömning och eventuellt kontakta mig.{' '}
-                    <Link href="/integritetspolicy" className="text-fg hover:text-accent underline underline-offset-2 transition-colors ease-obsidian duration-obs-sm">
+                    <Link href="/integritetspolicy" className="text-fg hover:text-accent underline! underline-offset-2 transition-colors ease-obsidian duration-obs-sm">
                       Läs vår integritetspolicy
                     </Link>
                   </span>

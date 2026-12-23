@@ -28,8 +28,7 @@ for (const width of widths) {
   // Consent already given, so the cookie dialog does not cover the page.
   await ctx.addInitScript(() => {
     try {
-      localStorage.setItem('cookie-consent', 'declined')
-      localStorage.setItem('cookieConsent', 'declined')
+      localStorage.setItem('elivro-samtycke', JSON.stringify({ v: 1, svar: 'nej' }))
     } catch {}
   })
   const page = await ctx.newPage()

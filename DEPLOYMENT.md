@@ -232,7 +232,7 @@ Excludes unnecessary files from deployment (node_modules, .env files, etc.)
 - [ ] Test accessibility (keyboard navigation, screen readers)
 - [ ] Verify SEO meta tags (Open Graph, Twitter Cards)
 - [ ] Set up custom domain (optional)
-- [ ] Configure analytics (Google Analytics, Vercel Analytics, etc.)
+- [ ] Set `BASEN_WEBSITE_URL` and `BASEN_WEBSITE_TOKEN` (visitor statistics, see CLAUDE.md)
 
 ---
 
